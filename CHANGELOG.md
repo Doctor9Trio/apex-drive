@@ -1,6 +1,6 @@
 # Changelog
 
-## Not yet released
+## 1.0.1 (30 December 2026)
 
 New vehicles on the streets:
 
@@ -15,7 +15,7 @@ Repairs after the review of 1.0.0:
 - Stars: ordinary stops and corners cost nothing, calm driving wins stars back, and the autopilot earns two stars at most
 - Autopilot: a loaded lorry pulls away on sand, nobody on foot holds it up for minutes, it gets out of tight corners, waits at red even a little over the line, and routes go round streets that are too narrow
 - Main menu: headlamps sit on the car, and no traffic drives in front of it
-- Pune: the plant's boards have two sides, and the parked buses look better
+- Pune: the plant's boards show from both sides
 - Damaged saved data no longer stops the game
 - The guides: corrected the graphics setting at the start, the order of a frame, and the note about jobs that got stuck
 
