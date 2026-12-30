@@ -96,6 +96,6 @@ docs/               the guides
 ## Credits and licences
 
 - **Map data** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), Overture Maps, Google Open Buildings.
-- **Models and sounds** were made by others and have their own licences (mostly CC BY 4.0, CC BY-SA, MIT and CC0). Every maker is named in [CREDITS.txt](CREDITS.txt). Keep that file with every copy.
+- **Models and sounds** were made by others and have their own licences (mostly CC BY 4.0, CC BY-SA, MIT and CC0). One traffic model, the Suzuki Eeco, is for **non-commercial use only**. Every maker is named in [CREDITS.txt](CREDITS.txt). Keep that file with every copy.
 - **The code** has no licence yet, so all rights stay with its owner.
 - Car names and badges belong to their owners, who have nothing to do with this game.

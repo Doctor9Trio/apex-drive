@@ -70,7 +70,9 @@ All of this is in `index.html`, in the last `<script>`:
 |---|---|---|
 | `garage.js` | `Garage` | the list of vehicles with their figures, loading, paint, rims, and the garage hall |
 | `carmodel.js`, `truckmodel.js` | `buildCar`, `buildTruck` | the hatchback and the lorry, shaped in code |
-| `car-lite.js` | `liteCar`, `heavyCar` | light models for traffic and parked cars |
+| `car-lite.js`, `bike-lite.js` | `liteCar` | light models for traffic, parked cars and parked bikes |
+| `heavy.js` | `heavyCar` | tempos, lorries, tankers and buses, shaped in code |
+| `real.js` | `realCar`, `realPaint` | traffic, parked vehicles and the policeman from downloaded models (`assets/life/traffic.js`), with rolling and steering wheels |
 
 ### `src/life/`
 

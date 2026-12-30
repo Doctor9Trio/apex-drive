@@ -37,6 +37,7 @@ A complete, playable driving game with two maps and 13 vehicles. It has no serve
 - **Both maps** share the physics, graphics, traffic and rules. Test both.
 - The default car is the **Fortuner**.
 - `CREDITS.txt` and the Credits page must stay: the licences require it. Some sounds are CC BY-SA, so changed versions of those must keep the same licence.
+- **The Suzuki Eeco model is for non-commercial use only.** If the game is ever sold or earns money, take `eeco` out first; CREDITS.txt names the places.
 - The map data is under the ODbL licence: keep "© OpenStreetMap contributors" on the screen.
 
 ## What is not real
@@ -44,7 +45,7 @@ A complete, playable driving game with two maps and 13 vehicles. It has no serve
 Say this openly when you show the game:
 
 - **Thar:** the body is a Jeep Wrangler. **Bullet:** a repainted 1970 Yamaha. No good free models were found.
-- The hatchback, the lorry, the town bus and the cones are shaped in code.
+- The hatchback, the player's lorry, the small tempos, the tankers, some buses and the cones are shaped in code.
 - Bikaner's ordinary houses and Lalgarh Palace were made without photos. Junction signals in Bikaner, breakers, potholes and Pune's repair shops are placed by rule, not from data.
 - Pune's direction boards are added; the adverts on hoardings are made up.
 - Angry shouts are words on the screen with market sound, not recorded voices.
@@ -65,7 +66,7 @@ Say this openly when you show the game:
 In the order I would do it:
 
 1. **Something to earn for.** Money buys only fuel and repairs, and all vehicles are free from the start. Three reviewers scored version 1.0.0: Looks 8.6, Code 8.9, Gameplay 9.0 out of 10, but only 8.3 as a game to come back to, for this reason. The faults they found are repaired (see the [changelog](../CHANGELOG.md)); the repaired version has not been scored.
-2. More variety in Pune's buildings and parked vehicles.
+2. More variety in Pune's buildings.
 3. More traffic near the player in Bikaner, with the frame rate measured.
 4. Try it on real phones and in Firefox.
 5. Bring Three.js into the project, so that no internet is needed.
