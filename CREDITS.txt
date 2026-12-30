@@ -23,6 +23,24 @@ Car names and badges are trademarks of their owners, who have no connection with
 - Autorickshaw, by IanWhittaker
   https://sketchfab.com/3d-models/51e82b5a013e4eb182a5ba69cef13b5a
 
+Traffic and parked vehicles: from Sketchfab. Changed for this game: parts nobody sees taken out, fewer triangles, all pictures put into one, recoloured.
+The first five are under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+- "AI Vehicles - Truck Masters India Simulator", by Villanueva-Jonatan-32621 (coaches, painted lorries, container lorry, Swift, Nano, EcoSport, SX4, tractor)
+  https://sketchfab.com/3d-models/ai-vehicles-truck-masters-india-simulator-4039b4d705f14295bee85ec4e7558d6c
+- "Autorikshaw - Indian Tuk Tuk", by bhagathartworks
+  https://sketchfab.com/3d-models/autorikshaw-indian-tuk-tuk-5775d012693741008acff9dad410e92d
+- "Indian Bus", by Parth
+  https://sketchfab.com/3d-models/indian-bus-67b7998f0f3341a8a96655f96adc1a77
+- "2018 Ford Everest/Endeavour", by BHP3D
+  https://sketchfab.com/3d-models/2018-ford-everestendeavour-a6681649d203483c95239c4b73157697
+- "Indian Police Man", by ayushcodemate (the policeman at the junctions; badges taken off, posed)
+  https://sketchfab.com/3d-models/indian-police-man-43814ac9155b4cb08e1fecdebc7511ae
+- "Suzuki Eeco Cargo - 3D Model (PBR, Real-Time)", by MidaZ_3D
+  https://sketchfab.com/3d-models/suzuki-eeco-cargo-3d-model-pbr-real-time-7a392dd124ff437eb0a50396a59f7f0a
+  Under Creative Commons Attribution-NonCommercial 4.0 (https://creativecommons.org/licenses/by-nc/4.0/): NOT FOR COMMERCIAL USE.
+  If this game is ever sold or earns money, take "eeco" out of assets/life/traffic.js, src/life/life.js and src/maps/pune/landmarks.js.
+
 Motorbikes and scooters: from Sketchfab, Creative Commons Attribution 4.0. Changed for this game: simplified, recoloured, riders added.
 
 - "Yamaha Sports650 XS1 1970", by freeReef (the Bullet-style motorbike, and the classic motorbike in the streets)

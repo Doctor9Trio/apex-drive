@@ -7,6 +7,7 @@ They are saved as they were used. They have not been run again since they were m
 | Folder | What it made |
 |---|---|
 | `vehicles/` | `assets/cars/*.js` (`pack.mjs`) and `src/vehicles/car-lite.js` (`lite.mjs`) |
+| `traffic/` | `assets/life/traffic.js`: run `node make.js <folder with the .glb files>`. It needs no other software than Edge or Chrome |
 | `scorpio/` | the rebuilt Scorpio body, called by `vehicles/pack.mjs`. Its cached intermediate files (17 MB) are not kept |
 | `bikes-and-riders/` | the Bullet and scooter with riders, and the two-wheelers in `assets/life/bikes.js` |
 | `people/` | `assets/life/man*.js`, `woman*.js`, `child1.js` |
