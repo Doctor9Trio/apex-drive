@@ -44,10 +44,11 @@ The game remembers your choices, money and stars in this browser.
 3. Follow the blue line to the pick-up and **stop** there for a moment.
 4. Drive to the goal and stop again. A card shows your stars and pay.
 
-- Hard braking, fast corners, bumps and knocks cost stars. A fine costs one star.
+- Braking hard from above 50 km/h, taking corners hard above 30 km/h, bumps and knocks cost stars. An ordinary stop costs nothing. A fine costs one star.
+- Calm driving slowly wins the stars back, but not what a knock cost.
 - Four or five stars bring a tip.
 - Jobs with a clock pay less when you are late.
-- With the autopilot driving you get **half pay** and no tip.
+- With the autopilot driving you get **half pay**, no tip and two stars at most.
 - Stars raise your rank, and each rank pays 8 % more: New driver, Known driver (12 stars), Trusted driver (35), City expert (80), Legend of the road (150).
 
 ## Fuel, damage and fines

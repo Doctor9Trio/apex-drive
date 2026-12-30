@@ -24,7 +24,7 @@ All of this is in `index.html`, in the last `<script>`:
 
 `frame()` in `index.html` calls, in this order:
 
-1. `simulate(dt)`: clock, signals, input or autopilot, car physics, traffic and people, fuel and fines, the job
+1. `simulate(dt)`: clock, signals, input or autopilot, car physics, fuel and fines, the job, traffic and people, sound
 2. horn of the autopilot, tyre smoke, the car's model, camera, sun and shadows
 3. `gfx.draw()`: draws the picture with all effects
 4. the display and the small map, a few times a second
@@ -122,7 +122,7 @@ Press F12 and type `game` in the console.
 
 ## Graphics settings
 
-`PRESETS` in `index.html` holds Low, Medium and High: resolution, shadows, view distance, number of people and vehicles. **Low is the default.** It was tuned on an Intel UHD 770, where the time goes into colouring pixels, not into the number of triangles. To make the game faster there, cut resolution or effects, not shapes.
+`PRESETS` in `index.html` holds Low, Medium and High: resolution, shadows, view distance, number of people and vehicles. On Intel graphics the game starts on **Low**, otherwise on **Medium**; what the player chooses is remembered. Low was tuned on an Intel UHD 770, where the time goes into colouring pixels, not into the number of triangles. To make the game faster there, cut resolution or effects, not shapes.
 
 ## What is saved
 

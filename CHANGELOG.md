@@ -1,5 +1,17 @@
 # Changelog
 
+## Not yet released
+
+Repairs after the review of 1.0.0. No new features.
+
+- Jobs: the pick-up counts where the autopilot stops; N during a job no longer deletes the new route; T goes on with the job; the wrong person no longer vanishes at a pick-up; no job is longer than 10 km
+- Stars: ordinary stops and corners cost nothing, calm driving wins stars back, and the autopilot earns two stars at most
+- Autopilot: a loaded lorry pulls away on sand, nobody on foot holds it up for minutes, it gets out of tight corners, waits at red even a little over the line, and routes go round streets that are too narrow
+- Main menu: headlamps sit on the car, and no traffic drives in front of it
+- Pune: the plant's boards have two sides, and the parked buses look better
+- Damaged saved data no longer stops the game
+- The guides: corrected the graphics setting at the start, the order of a frame, and the note about jobs that got stuck
+
 ## 1.0.0 (30 December 2026)
 
 The first public version.

@@ -686,7 +686,7 @@
   const LOOK = [2, 0.4]; // how far ahead the autopilot aims: metres, and metres for each m/s. Longer cuts tight corners.
   class Pilot { // follows a line of points smoothly within tire grip limits
     constructor(car, line) {
-      this.car = car; this.line = line; this.i = 0; this.done = false;
+      this.car = car; this.line = line; this.i = 0; this.done = false; this.tries = 0; this.from = 0;
       let b = 1e9;
       line.forEach((p, i) => {
         const d = Math.hypot(p.x - car.x, p.z - car.z) + Math.abs(p.y - car.y) * 2;
@@ -700,7 +700,8 @@
       const a0 = P[this.i], a1 = P[Math.min(P.length - 1, this.i + 1)];
       const sl = Math.hypot(a1.x - a0.x, a1.z - a0.z) || 1;
       this.offset = Math.abs((t.x - a0.x) * (a1.z - a0.z) - (t.z - a0.z) * (a1.x - a0.x)) / sl;
-      const look = LOOK[0] + Math.abs(t.u) * LOOK[1];
+      if (this.tries && this.i > this.from + 8) this.tries = 0; // past the tight spot
+      const close = this.tries % 2 === 0 && this.tries > 0, look = (LOOK[0] + Math.abs(t.u) * LOOK[1]) * (close ? 0.5 : 1);
       let k = this.i;
       while (k < P.length - 1 && D(P[k]) < look) k++;
       const ang = wrap(Math.atan2(P[k].z - t.z, P[k].x - t.x) - t.a);
@@ -711,20 +712,20 @@
       }
       want = Math.min(want, Math.sqrt(2 * 2.2 * Math.max(0, (P.length - 6 - this.i) * 2)), Math.sqrt(2 * 2.6 * Math.max(0, (t.world.gap ?? 1e9) - 2.2))); // and stop behind whoever is in the way
       const S = t.world.signals, slow = t.world.slowFor; if (slow) want = Math.min(want, slow(t.x, t.z, t.a, t.u, 5.2)); // over speed breakers at 19 km/h
-      this.waits = false; if (S && S.facing) { const A = S.facing(t.x + Math.cos(t.a) * BOX[0], t.z + Math.sin(t.a) * BOX[0], t.a, t.y, 60), room = S.gap - 0.6; if (A) { const l = S.light(A); if (l !== "green" && room > -1.5 && !(l === "amber" && room < t.u * t.u / 6)) { want = Math.min(want, Math.sqrt(4.4 * Math.max(0, room))); this.waits = room < 40; } } }
+      this.waits = false; if (S && S.facing) { const A = S.facing(t.x + Math.cos(t.a) * BOX[0], t.z + Math.sin(t.a) * BOX[0], t.a, t.y, 60), room = S.gap - 0.6; if (A) { const l = S.light(A); if (l !== "green" && room > (Math.abs(t.u) < 1.5 ? -3 : -1.5) /* who stands a little over the line still waits */ && !(l === "amber" && room < t.u * t.u / 6)) { want = Math.min(want, Math.sqrt(4.4 * Math.max(0, room))); this.waits = room < 40; } } }
       // Pressed against something: back up a little with the wheels turned the other way, then try again.
       if (this.back > 0) {
-        this.back -= dt; const c = Math.cos(t.a), s = Math.sin(t.a);
+        this.back -= dt; const c = Math.cos(t.a), s = Math.sin(t.a); for (let n = 0; n < 12 && this.i > 0 && D(P[this.i - 1]) < D(P[this.i]); n++) this.i--; // it stands farther back now: aim from there, not across the corner
         if ((t.world.moving || []).some(m => { const X = m.x - t.x, Z = m.z - t.z, F = X * c + Z * s; return F < 0 && F > -LR - 3 && Math.abs(-X * s + Z * c) < 1.2 && Math.abs(m.y - t.y) < 3; })) this.back = 0;
-        return { throttle: 0, brake: 0, reverse: t.u > -1.8, steerAngle: clamp(-ang * 1.5, -0.5, 0.5) };
+        return { throttle: 0, brake: 0, reverse: t.u > -1.8, steerAngle: close ? 0 : clamp(-ang * 1.5, -0.5, 0.5) };
       }
       this.held = !this.done && want > 1 && !this.waits && Math.abs(t.u) < 0.35 ? (this.held || 0) + dt : 0;
-      if (this.held > 1.8) { this.held = 0; this.back = 2.2; }
+      if (this.held > 1.8) { this.held = 0; this.tries++; this.from = this.i; this.back = 2.2 + Math.min(this.tries - 1, 3) * 0.8; } // the same move again would end the same way: every second time straight back, then close along the line
       const e = want - t.u;
       return {
-        throttle: this.done ? 0 : clamp(e * 0.2, 0, 0.6),
-        brake: this.done ? 1 : e < -0.3 ? clamp(-e * 0.3, 0, 1) : 0,
-        steerAngle: Math.atan(2 * L * Math.sin(ang) / Math.max(3, D(P[k])))
+        throttle: this.done ? 0 : clamp(e * 0.2 + (e > 0 ? this.held * 0.5 : 0), 0, this.held ? 1 : 0.6), // more and more while it does not move: a loaded lorry in the sand
+        brake: this.done ? 1 : Math.max(e < -0.3 ? clamp(-e * 0.3, 0, 1) : 0, want < 0.3 && Math.abs(t.u) < 1.5 ? 0.35 : 0), // and stand still, not creep
+        steerAngle: Math.atan(2 * L * Math.sin(ang) / Math.max(close ? 1.5 : 3, D(P[k])))
       };
     }
   }

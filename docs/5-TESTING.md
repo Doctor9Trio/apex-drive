@@ -23,7 +23,7 @@ This runs all 47 checks at the same time and takes about one and a half minutes 
 | `check-cars.js` | one vehicle driving a long route |
 | `check-rules.js` | fines, fuel, damage, money |
 | `check-temper.js` | how anger grows and fades |
-| `check-work.js` | jobs: offers, pay, clock, stars, and driving them. One job in three may fail, because the autopilot can get stuck |
+| `check-work.js` | jobs: offers, pay, clock, stars, and damaged saved data, and driving nine jobs on each map with a hatchback, a Fortuner and a lorry. Every job has to arrive |
 | `check-view.js` | in the **browser**: looks for things that stick into the road |
 
 For `check-view.js`, start the local server, open a map, press F12 and enter:

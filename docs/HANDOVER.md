@@ -55,7 +55,8 @@ Say this openly when you show the game:
 
 - It needs the internet for Three.js. To be free of that, put the library into the project as a script that also works by double-click.
 - On an Intel UHD 770 the frame rate is limited by drawing pixels. The smoother edges on Low cost about 2 ms a frame.
-- The autopilot sometimes gets stuck in dense Bikaner traffic: in 2 of 230 test drives through the busy part of the city, and in 1 of 18 test jobs.
+- The autopilot can still get stuck now and then: in tests after the last repair, 191 of 192 jobs in empty streets arrived, and with traffic 17 of 18 lorry jobs in Bikaner. In dense traffic it may stop and say it is stuck: press R, then T.
+- Finding a way can stop the picture for a moment: usually under 0.1 s, at worst nearly 1 s, on Bikaner.
 - Traffic is still thin in places: in simulated drives there were on average about 3 vehicles within 45 m in Pune and 2 in Bikaner.
 - Several source files are written very densely, and the main program sits inside `index.html`. That is on purpose for opening by double-click, but it makes reading harder.
 
@@ -63,7 +64,7 @@ Say this openly when you show the game:
 
 In the order I would do it:
 
-1. **Score the game again.** Before the last changes the three reviewers gave Looks 8.0, Code 8.6 and Gameplay 8.8 out of 10. The paid jobs, denser traffic, truer lorry brakes and better colours came after that and have not been scored.
+1. **Something to earn for.** Money buys only fuel and repairs, and all vehicles are free from the start. Three reviewers scored version 1.0.0: Looks 8.6, Code 8.9, Gameplay 9.0 out of 10, but only 8.3 as a game to come back to, for this reason. The faults they found are repaired (see the [changelog](../CHANGELOG.md)); the repaired version has not been scored.
 2. More variety in Pune's buildings and parked vehicles.
 3. More traffic near the player in Bikaner, with the frame rate measured.
 4. Try it on real phones and in Firefox.
