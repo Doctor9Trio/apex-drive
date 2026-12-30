@@ -50,7 +50,7 @@ All of this is in `index.html`, in the last `<script>`:
 | `pune/real.js` | `Real` | EKA plant road and MIDC road |
 | `pune/kuruli.js`, `chimbali.js`, `moshi.js`, `akurdi.js`, `silver.js` | none | the buildings of each stretch, added to `Places` |
 | `pune/landmarks.js`, `signs.js` | `buildLandmarks`, `buildParked`, `buildSigns` | gatehouse, toll plaza, bridges, pumps, boards, signals |
-| `pune/scenery.js` | `buildScenery` | turns the Pune world into 3D shapes |
+| `pune/scenery.js` | `buildScenery` | turns the Pune world into 3D shapes. Where things stand is decided once, at the start (heights, collisions, lists); the shapes of buildings, roads, walls and small things are made per square of 420 m by `build(cell, light)` when `squares.js` asks. To add something that stands on the map, call `later(x, z, metres it is seen from, function that adds it to home.g)`; something added to `scene` directly stays for the whole drive |
 | `bikaner/bikaner-world.js` | `BikanerWorld` | builds the Bikaner world from its data |
 | `bikaner/bikaner-places.js` | `BikanerPlaces` | landmarks, ready-made routes, signs, labels |
 | `bikaner/bikaner-scenery.js` | `buildBikaner` | draws the city in squares of 200 m around the car |
@@ -60,7 +60,9 @@ All of this is in `index.html`, in the last `<script>`:
 | File | Global | What it does |
 |---|---|---|
 | `graphics.js` | `Gfx` | shadows, reflections, water, motion blur, colour grade, daylight, culling |
-| `textures.js` | `Tex` | paints every surface in code |
+| `textures.js` | `Tex` | paints every surface in code. `release` lets go of the page's copy once the graphics card has a picture, so use `X.texture(canvas, { live: true })` for one that changes later, and `X.board(w, h)` in place of `X.mk` for boards that come and go with the distance |
+| `grass.js` | `Grass` | the grass of both maps: square beds of real blades, lighter with distance, drawn only where the camera looks |
+| `squares.js` | `Squares` | builds the map squares near the car, the way ahead first, and removes those far behind (used by Pune; Bikaner has its own) |
 | `effects.js` | `buildEffects` | tyre marks, smoke, dust |
 | `camera.js` | `Cams` | the five cameras and the shaking |
 

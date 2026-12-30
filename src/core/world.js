@@ -17,8 +17,12 @@
     at(x, z) { return this.m.get(Math.floor(x / this.s) * 100003 + Math.floor(z / this.s)) || []; }
   }
 
+  // The nearest of many points [x, z, x, z, ...] along a road: whole stretches that are farther away than the best so far are skipped. Gives its number.
+  const nearestOf = P => { const B = 32, n = P.length / 2, box = []; for (let i = 0; i < n; i += B) { let a = 1e18, b = 1e18, c = -1e18, d = -1e18; for (let k = i; k < Math.min(n, i + B); k++) { a = Math.min(a, P[k * 2]); c = Math.max(c, P[k * 2]); b = Math.min(b, P[k * 2 + 1]); d = Math.max(d, P[k * 2 + 1]); } box.push(a, b, c, d); }
+    return (x, z) => { let m = 1e18, best = 0; for (let j = 0, i = 0; i < n; j += 4, i += B) { const u = x < box[j] ? box[j] - x : x > box[j + 2] ? x - box[j + 2] : 0, v = z < box[j + 1] ? box[j + 1] - z : z > box[j + 3] ? z - box[j + 3] : 0; if (u * u + v * v > m) continue; for (let k = i, e = Math.min(n, i + B); k < e; k++) { const p = P[k * 2] - x, q = P[k * 2 + 1] - z, d = p * p + q * q; if (d < m) { m = d; best = k; } } } return best; }; };
+
   function build(D) {
-    const W = { data: D, SPEED };
+    const W = { data: D, SPEED, nearestOf };
     // ---------- real ground heights (20 m grid) ----------
     const raw = typeof Buffer !== "undefined" ? Buffer.from(D.dem.d, "base64") : Uint8Array.from(atob(D.dem.d), c => c.charCodeAt(0));
     const dem = new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength)), Q = D.dem;
@@ -46,11 +50,11 @@
     const chain = legs => { let t = 0; return legs.map(l => { const a = l.r.pts[l.i].s, b = l.r.pts[l.j].s, o = { r: l.r, s0: t, a, dir: b >= a ? 1 : -1, len: Math.abs(b - a) }; t += o.len; return o; }); };
     W.SC = chain(W.southLegs); W.NC = chain(W.northLegs); W.BO = chain(W.brOut); W.BI = chain(W.brBack); W.chainEnd = c => c.at(-1).s0 + (c.at(-1).len ?? c.at(-1).r.len);
     W.find = (c, s) => { let e = c.at(-1); for (const q of c) if (s < q.s0 + (q.len ?? q.r.len)) { e = q; break; } const d = e.dir || 1, rs = (e.a || 0) + d * (s - e.s0), r = e.r; let lo = 0, hi = r.pts.length - 1; while (hi - lo > 1) { const m = lo + hi >> 1; if (r.pts[m].s <= rs) lo = m; else hi = m; } const p = r.pts[lo], q = r.pts[hi], t = clamp((rs - p.s) / ((q.s - p.s) || 1), 0, 1); return { x: lerp(p.x, q.x, t), z: lerp(p.z, q.z, t), y: lerp(p.y, q.y, t), k: lerp(p.k || 0, q.k || 0, t) * d, a: p.a + wrap(q.a - p.a) * t + (d < 0 ? Math.PI : 0), br: p.br && q.br, r, s: rs, dir: d }; };
-    W.sAt = (c, x, z) => { if (!c.tab) { c.tab = []; for (let s = 0, e = W.chainEnd(c); s <= e; s += 4) { const p = W.find(c, s); c.tab.push(p.x, p.z); } } let b = 0, m = 1e18; for (let i = 0; i < c.tab.length; i += 2) { const d = (c.tab[i] - x) ** 2 + (c.tab[i + 1] - z) ** 2; if (d < m) { m = d; b = i * 2; } } return b; };
+    W.sAt = (c, x, z) => { if (!c.tab) { c.tab = []; for (let s = 0, e = W.chainEnd(c); s <= e; s += 4) { const p = W.find(c, s); c.tab.push(p.x, p.z); } c.near = nearestOf(c.tab); } return c.near(x, z) * 4; };
     W.S1 = W.sAt(W.SC, ...D.join.s); W.N0 = W.sAt(W.NC, ...D.join.n); // the first part (EKA to Bharat Mata Chowk) ends at S1 southbound and starts at N0 northbound
     // Spot beside the MIDC road: where along the southbound road (s), which side, how far from the edge, road height there.
     const lane = []; for (const [c, side] of [[W.SC, "L"], [W.NC, "R"]]) { const E = W.chainEnd(c); for (let s = side === "L" ? 0 : E - 2300; s < (side === "L" ? 2300 : E); s += 3) { const p = W.find(c, s); if (!p.r.nh) lane.push([p, side, s]); } }
-    const roadAt = (x, z) => { let b = null, m = 1e9; for (const l of lane) { const d = (l[0].x - x) ** 2 + (l[0].z - z) ** 2; if (d < m) { m = d; b = l; } } const [p, side, s] = b, q = right(p.a), o = (x - p.x) * q[0] + (z - p.z) * q[1]; if (side === "R" && b.s === undefined) b.s = W.sAt(W.SC, p.x, p.z); return { y: p.y, side: o < 0 ? side : "", e: -o - p.r.hw, s: side === "R" ? b.s : s }; }; W.roadAt = roadAt;
+    const laneAt = nearestOf(lane.flatMap(l => [l[0].x, l[0].z])), roadAt = (x, z) => { const b = lane[laneAt(x, z)], [p, side, s] = b, q = right(p.a), o = (x - p.x) * q[0] + (z - p.z) * q[1]; if (side === "R" && b.s === undefined) b.s = W.sAt(W.SC, p.x, p.z); return { y: p.y, side: o < 0 ? side : "", e: -o - p.r.hw, s: side === "R" ? b.s : s }; }; W.roadAt = roadAt;
     // Lanes that cross the petrol pump yard are level with it, then climb gently.
     for (const r of W.roads) { if (r.main || r.rank > 3) continue; const f = r.pts.map(p => { if (!(p.z < -2700 && p.z > -2850 && p.x > -360 && p.x < -230)) return false; const o = roadAt(p.x, p.z); if (!Real().hard(o)) return false; p.y = o.y; return true; }); if (!f.includes(true)) continue; for (const dir of [1, -1]) for (let i = dir > 0 ? 1 : r.pts.length - 2; i >= 0 && i < r.pts.length; i += dir) { const p = r.pts[i], q = r.pts[i - dir]; if (!f[i] && (f[i - dir] || q.low)) { const m = q.y + hyp(p.x - q.x, p.z - q.z) * .13; if (p.y > m) { p.y = m; p.low = true; } } } }
     { // the service lane beside the HP station at Chimbali runs level with the highway; lanes that join it slope gently to meet it
@@ -74,7 +78,7 @@
     Jn().meld(W); W.patches = Jn().patches(W); const patchRoad = { id: 0, name: "", rank: 4, cls: "junction", hw: 3, patch: true };
     let ph; const setPatches = l => { W.patches = l; ph = new Hash(12); for (const p of l) for (const t of p.tris) ph.add(Math.min(t[0][0], t[1][0], t[2][0]), Math.min(t[0][2], t[1][2], t[2][2]), Math.max(t[0][0], t[1][0], t[2][0]), Math.max(t[0][2], t[1][2], t[2][2]), t); }; setPatches(W.patches);
     W.patchAt = (x, z, y = 1e9) => { let b = null; for (const t of ph.at(x, z)) { const v = Jn().inTri(t, x, z); if (v !== null && v < y + 1.1 && (b === null || v > b)) b = v; } return b; };
-    { const roadY = (x, z, y) => { for (const g of segs.at(x, z)) { if (g.r.rank < 1) continue; const v = Jn().surf(g, x, z); if (v !== null && Math.abs(v - y) < 1.5) return v; } const v = W.patchAt(x, z); return v !== null && Math.abs(v - y) < 1.5 ? v : null; }; setPatches(W.patches.concat(Jn().holes(W, roadY)));
+    { const { surf } = Jn(), roadY = (x, z, y) => { for (const g of segs.at(x, z)) { if (g.r.rank < 1) continue; const v = surf(g, x, z); if (v !== null && Math.abs(v - y) < 1.5) return v; } const v = W.patchAt(x, z); return v !== null && Math.abs(v - y) < 1.5 ? v : null; }; setPatches(W.patches.concat(Jn().holes(W, roadY)));
       // The whole path driven on the way to Akurdi is paved, and further down nothing solid may stand in it.
       W.path = [[W.southLegs, 0], [W.southLegs, 1], [W.northLegs, 0], [W.northLegs, 1]].map(([L, l]) => { const P = W.drivingLine(L, l); P.forEach((p, i) => { p.tight = false; for (let k = -4; k <= 4; k++) if (P[i + k] && P[i + k].v < 8.5) p.tight = true; }); return P.filter(p => p.z > 3500); });
       for (const L of [W.outLegs, W.backLegs]) for (const l of [0, 1]) { const P = W.drivingLine(L, l); P.forEach((p, i) => { p.tight = false; for (let k = -4; k <= 4; k++) if (P[i + k] && P[i + k].v < 8.5) p.tight = true; }); const c = W.find(W.BO, 0); W.path.push(P.filter(p => p.r.branch || hyp(p.x - c.x, p.z - c.z) < 30)); }

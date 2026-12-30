@@ -1,0 +1,19 @@
+// The loading and removing of map squares (src/graphics/squares.js), without a picture: is everything near the car there, is what lies behind given back, is the way ahead built first?
+globalThis.window = globalThis; require("../src/graphics/squares.js");
+let bad = 0; const ok = (what, v) => { if (!v) bad++; console.log((v ? "ok     " : "FAILED ") + what); };
+let now = 0; Object.defineProperty(globalThis, "performance", { value: { now: () => now } });
+class Group { constructor() { this.children = []; this.visible = true; } add(o) { this.children.push(o); o.home = this; } removeFromParent() { if (this.home) this.home.children = this.home.children.filter(c => c !== this); this.home = null; } traverse(f) { f(this); for (const c of this.children) c.traverse(f); } }
+class Room extends Group { clear() { this.children = []; } } const card = { getRenderTarget() {}, setRenderTarget() {}, render() {} }; // stands in for the graphics card
+let shapes = 0; const size = 420, cells = [], scene = new Group(), order = []; for (let i = -20; i < 20; i++) for (let k = -4; k < 4; k++) cells.push({ i, k, near: null, far: null });
+const mesh = () => { const m = new Group(); m.isMesh = true; shapes++; m.geometry = { userData: {}, attributes: { position: { count: 900 } }, dispose() { shapes--; } }; return m; };
+const build = function* (c, light) { order.push([c, light]); const g = new Group(); for (let n = 0; n < 12; n++) { now += 1; yield; } g.add(mesh()); return { g, c, light }; };
+const make = () => { const Q = Squares.make({ T: { Scene: Room, Camera: Room, MeshBasicMaterial: Room, WebGLRenderTarget: Room, Mesh: Room }, scene, size, cells, build, tend() {} }); Q.set(600, 2600); return Q; }, dist = (c, x, z) => Math.hypot(Math.max(c.i * size - x, 0, x - c.i * size - size), Math.max(c.k * size - z, 0, z - c.k * size - size));
+const Q = make(); let x = -6000, z = 0; Q.update(x, z); Q.finish(1e9);
+ok("at the start every square within 600 m is there in full", cells.every(c => dist(c, x, z) >= 600 || c.near)); ok("and within 2600 m at least the light copy", cells.every(c => dist(c, x, z) >= 2600 || c.far)); ok("nothing is built further away", cells.every(c => dist(c, x, z) < 2600 || !c.far && !c.near));
+ok("a square shows one of its two copies, never both", cells.every(c => !c.far || c.far.g.visible === !c.near));
+now += 5000; const first = shapes; order.length = 0; let holes = 0, bare = 0, most = 0; for (; x < 6000; x += 28 / 60) { now += 16; const t = now; Q.update(x, z); most = Math.max(most, now - t); Q.warm(card); for (const c of cells) { const d = dist(c, x, z); if (d < 450 && !c.near) holes++; if (d < 2300 && !c.far) bare++; } }
+ok(`12 km at 100 km/h: no square missing near the car (${holes}) or in the distance (${bare})`, !holes && !bare); ok(`one picture never waits longer than ${most} ms for a square`, most <= 5);
+ok(`what lies behind is given back: ${first} shapes at the start, ${shapes} at the end`, shapes < first * 1.6 && cells.every(c => dist(c, x, z) < 2600 + 320 || !c.near && !c.far)); ok("as many shapes as squares are held", shapes === Q.stat.near + Q.stat.far && scene.children.length === shapes);
+{ const half = order.filter(([c, light]) => !light); ok("the full squares ahead come one after the other, in the order of the drive", half.every(([c], n) => !n || c.i >= half[n - 1][0].i - 1)); }
+x = -7000; now += 16; Q.update(x, z); ok("after a jump the nearest 300 m are there at once", cells.every(c => dist(c, x, z) >= 300 || c.near)); for (let n = 0; n < 2000 && Q.stat.waiting; n++) { now += 16; Q.update(x, z); Q.warm(card); } ok("and soon everything else", cells.every(c => dist(c, x, z) >= 2600 || c.far) && cells.every(c => dist(c, x, z) >= 600 || c.near)); ok("and the old place is gone", cells.every(c => dist(c, x, z) < 2600 + 320 || !c.near && !c.far));
+console.log(bad ? bad + " failed" : "all good"); process.exit(bad ? 1 : 0);

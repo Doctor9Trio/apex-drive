@@ -1,5 +1,16 @@
 # Changelog
 
+## Not yet released
+
+- The Pune map starts in about half the time and uses about half the memory: far pictures are painted only when needed, equal vehicles share one shape, and shapes leave the page's memory once the graphics card has them. The map itself is the same
+- Online, people, animals and sounds are fetched while the town is being built, not afterwards
+- The garage's light and shadow are prepared together with the town's
+- New grass on both maps: blades that bend in the wind, coloured like the ground around them, growing out softly instead of ending at a line. It reaches about twice as far
+- Only what the camera can see is drawn: grass behind the camera is left out, and so are far trees to the side and behind
+- Far trees and far traffic use very light shapes
+- The page no longer keeps a second copy of pictures that the graphics card already has: about 360 MB less memory in Pune, 200 MB in Bikaner. Signboards are painted again when they are needed; every one is the same to the last dot
+- Pune is now loaded around the car. Buildings, roads, walls, lamps, wires and parked vehicles are built square by square, the way ahead first, and removed again far behind. Up to about 600 m (420 m on Low, 950 m on High) everything is there in full, further off a lighter copy, beyond that only land, hand-made shop fronts and landmarks. Collisions, traffic and the route finder still know the whole map
+
 ## 1.0.1 (30 December 2026)
 
 New vehicles on the streets:

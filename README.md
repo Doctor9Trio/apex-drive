@@ -57,7 +57,7 @@ Plain HTML, CSS and JavaScript with [Three.js](https://threejs.org/) 0.160. Ther
 git clone https://github.com/Doctor9Trio/apex-drive.git
 cd apex-drive
 npm start      # local server on http://localhost:8765 (uses Python)
-npm test       # all 47 checks, about one and a half minutes (uses Node.js)
+npm test       # all 48 checks, about one and a half minutes (uses Node.js)
 ```
 
 ```
