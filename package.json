@@ -1,0 +1,12 @@
+{
+  "name": "apex-drive",
+  "version": "1.0.0",
+  "private": true,
+  "repository": "github:Doctor9Trio/apex-drive",
+  "description": "A driving game in the browser on the real streets of Pune and Bikaner",
+  "scripts": {
+    "start": "python -m http.server 8765 --bind 127.0.0.1",
+    "test": "node tests/run-all.js",
+    "test:quick": "node tests/run-all.js quick"
+  }
+}

@@ -1,0 +1,1 @@
+import fs from"fs";let o="";for(const i of ["bike1","bike2","bike3","bikep1","bikep2"])o+=`(window.MOVERS = window.MOVERS || {})["${i}"] = ${fs.readFileSync("out/"+i+".json","utf8")};\n`;fs.writeFileSync("out/bikes.js",o);

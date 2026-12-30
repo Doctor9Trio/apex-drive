@@ -1,0 +1,9 @@
+# Exactly the same bytes on every computer: Git does not change line ends
+* -text
+*.jpg binary
+*.png binary
+*.webp binary
+# Generated data: not shown in diffs
+data/*.js -diff linguist-generated
+assets/**/*.js -diff linguist-generated
+src/vehicles/car-lite.js -diff linguist-generated

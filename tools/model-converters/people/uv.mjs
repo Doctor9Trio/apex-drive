@@ -1,0 +1,2 @@
+import {avatar,THREE} from "./fbx.mjs";let m;avatar("Male_Adult_15").traverse(x=>{if(x.isSkinnedMesh)m=x});const A=m.geometry.attributes,g=m.geometry;const L=[];m.updateWorldMatrix(true);
+for(const q of g.groups)if(m.material[q.materialIndex].name.includes("head"))for(let i=q.start;i<q.start+q.count;i+=3){const p=new THREE.Vector3().fromBufferAttribute(A.position,i).applyMatrix4(m.matrixWorld);if(p.y>171&&p.z<-4&&A.uv.getY(i)<.45)L.push([0,1,2].map(k=>A.uv.getX(i+k).toFixed(3)+","+(1-A.uv.getY(i+k)).toFixed(3)).join(" | "))}console.log(L.length,L.slice(0,14).join("\n"));

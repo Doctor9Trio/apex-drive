@@ -1,0 +1,12 @@
+import fs from "fs"; import path from "path";
+globalThis.window=globalThis; const el=()=>({addEventListener(){},removeEventListener(){},style:{},set src(v){}});
+globalThis.document={createElementNS:el,createElement:el};
+export const THREE=await import("three");
+const {FBXLoader}=await import("three/examples/jsm/loaders/FBXLoader.js");
+const RB=path.join(path.dirname(process.argv[1]),"..","src","rb","Assets");
+export {RB};
+const ab=f=>{const b=fs.readFileSync(f);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)};
+export const load=f=>{const w=console.warn;console.warn=()=>{};try{return new FBXLoader().parse(ab(f),"")}finally{console.warn=w}};
+export const avDir=a=>{for(const d of["Adults","Children","Professions"]){const p=path.join(RB,"Avatars",d,a);if(fs.existsSync(p+"/Export"))return p}};
+export const avatar=a=>load(path.join(avDir(a),"Export",a+".fbx"));
+export const anim=c=>{for(const d of["static","xy"]){const p=path.join(RB,"Animations","all_animations_max_motextr_"+d,c+".max.fbx");if(fs.existsSync(p))return load(p)}};

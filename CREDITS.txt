@@ -1,0 +1,134 @@
+CREDITS
+
+Car models: from Sketchfab, shared by their makers under the Creative Commons Attribution 4.0 licence
+(https://creativecommons.org/licenses/by/4.0/). Changed for this game: simplified, recoloured, number plates added.
+Car names and badges are trademarks of their owners, who have no connection with this game.
+
+- Mahindra Scorpio, by Gouravsuthar
+  https://sketchfab.com/3d-models/indian-car-scorpio-3d-model-for-free-4905188a9985423db9c9b67ec97a7c29
+- Jeep Wrangler Rubicon, by Armawiz
+  https://sketchfab.com/3d-models/178f22467bae4c729bdcc15dbc7e445d
+- Toyota Fortuner Legender, by David_Holiday
+  https://sketchfab.com/3d-models/3d9701bc2610466198f2cea996bd0fdc
+- Mercedes-Benz G-Class, by Lexyc16
+  https://sketchfab.com/3d-models/1a2a52b16cad4e618af347461817895c
+- BMW X5 M Competition, by David_Holiday
+  https://sketchfab.com/3d-models/9b211d525797457e988c903f67d0b753
+- Audi RS5, by WillisChiejina
+  https://sketchfab.com/3d-models/75d636ab26b1423ca61ffd0fd758fd0a
+- Audi Q7, by razor24
+  https://sketchfab.com/3d-models/65917c52e0b24f1289126128600ed7aa
+- Hindustan Ambassador, by rSquare
+  https://sketchfab.com/3d-models/a84ef7126b2b43adb7b4b28a4d42e5fb
+- Autorickshaw, by IanWhittaker
+  https://sketchfab.com/3d-models/51e82b5a013e4eb182a5ba69cef13b5a
+
+Motorbikes and scooters: from Sketchfab, Creative Commons Attribution 4.0. Changed for this game: simplified, recoloured, riders added.
+
+- "Yamaha Sports650 XS1 1970", by freeReef (the Bullet-style motorbike, and the classic motorbike in the streets)
+  https://sketchfab.com/3d-models/yamaha-sports650-xs1-1970-a72bb4dc5bd2484d88b3a7fdaeaaa8c8
+- "Vino", by minghauLoh (the scooters)
+  https://sketchfab.com/3d-models/vino-2205f4e69bc64df3aab03c71ab9d7492
+- "pulsar 135 ls", by e-restrepo1114 (motorbikes in the streets)
+  https://sketchfab.com/3d-models/pulsar-135-ls-36d04d99171e4d59b540c25d8650dbd5
+- "motorcycle helmet classic", by zeleniy89
+  https://sketchfab.com/3d-models/motorcycle-helmet-classic-a4d4ef2f17c843828cf24d538a9edbd3
+- "Motor Helmet", by Tom Verbeeck
+  https://sketchfab.com/3d-models/motor-helmet-43e1596b7548478ab4a12ee433cedd5d
+Riders: Microsoft Rocketbox Avatar Library (see below), posed and recoloured.
+
+Animals: from Sketchfab (through the Objaverse collection), shared by their makers under the Creative Commons Attribution 4.0 licence
+(https://creativecommons.org/licenses/by/4.0/). Changed for this game: simplified, textures re-baked and recoloured, new skeleton and new movements.
+
+- Zebu (cow): "Boi Zebu/ bull Zebu", by plinioranhel (grass base removed, tail added)
+  https://sketchfab.com/3d-models/boi-zebu-bull-zebu-edcd0d2bd8ba4294b49cb9092c21a30e
+- Camel: "camel", by omarme37 (lead rope and tassels removed)
+  https://sketchfab.com/3d-models/camel-44ef2ea4b50a49e395e5e3ebbdc99f98
+- Goat: "Goat", by hendrikReyneke
+  https://sketchfab.com/3d-models/goat-2624ac2ce2364930ba2d5f70eb7aa1ea
+- Street dog (dog1): "Dingo Walk Final", by BeThere (its lying pose is used too)
+  https://sketchfab.com/3d-models/dingo-walk-final-c84f409d36be4523a1fbf06a2f35c960
+- Pet dog, Dobermann (dog2): "Rora - Dobermann", by Tessa Cowan 3D
+  https://sketchfab.com/3d-models/rora-dobermann-9c066ff5286e4daea0d40e5a3f1141ec
+- Cat: "3d modelling my cat: Fripouille", by guillaume bolis (eyes repainted, whiskers left out)
+  https://sketchfab.com/3d-models/3d-modelling-my-cat-fripouille-0ab14bf98e754f8d90fe1bf1c84ca66c
+- Pigeon: "pigeon - 3dModel - Free", by velvel (wings added)
+  https://sketchfab.com/3d-models/pigeon-3dmodel-free-e3ee02557a7d43a59ac030f5292aa2d3
+
+SOUNDS (src/audio/sound.js, assets/sounds/*.js)
+All recordings were cut, filtered, levelled, partly made into loops, and converted to mono mp3. The altered versions of the CC BY-SA recordings stay under the same licence.
+
+Creative Commons Attribution-ShareAlike (CC BY-SA)
+- Camels at Pushkar, Rajasthan ("Camels at Pushkar rec. by Sebcatlitter"), BY-SA 3.0, archive.org/details/aporee_867_1275  [camel, camel2]
+- Saundatti road crossroad, Karnataka, by Francois-Emmanuel Fodere, BY-SA 3.0, archive.org/details/aporee_12126_14216  [traffic, busHorn]
+- Rickshaw ride, Madgaon, Goa, by Francois-Emmanuel Fodere, BY-SA 3.0, archive.org/details/aporee_8792_10620  [auto0, auto1]
+- Film and Television Institute garden, Pune, by radio aporee, BY-SA 3.0, archive.org/details/aporee_55756_63722  [garden]
+- House crow (Corvus splendens.ogg) by Vladimir Yu. Arkhipov, BY-SA 3.0, commons.wikimedia.org/wiki/File:Corvus_splendens.ogg  [crow]
+- House crow (House crow, Corvus splendens.ogg) by Iamsalin, BY-SA 4.0, commons.wikimedia.org/wiki/File:House_crow,_Corvus_splendens.ogg  [crow2]
+- House sparrow XC621056 by Vishal, BY-SA 4.0, commons.wikimedia.org/wiki/File:Passer_domesticus_-_House_Sparrow_XC621056.mp3  [sparrow]
+- Rock dove XC539061 by Marie-Lan Tay Pamart, BY-SA 4.0, commons.wikimedia.org/wiki/File:Columba_livia_-_Rock_Dove_XC539061.mp3  [pigeon]
+- Indian peafowl, Sagareshwar Sanctuary, Sangli, by Sharadapte, BY-SA 4.0, commons.wikimedia.org/wiki/File:Indian_peafowl_call_recorded_in_August_1999_at_Sagareshwar_Sanctuary,_Sangli.wav  [peacock]
+
+Creative Commons Attribution (CC BY)
+- Police motorbike engine by Work With Sounds / Technical Museum of Slovenia, BY 4.0, commons.wikimedia.org/wiki/File:WWS_Policemotorbike8211engine.ogg  [bike2]
+- Shepherd dog, Sarmoli village, Munsiari, by Ramnarayan K, BY 4.0, inaturalist.org/observations/92663106  [dog]
+
+Public domain or CC0 (no credit needed, given with thanks)
+- Street from a roof terrace, Pushkar (spaxwax), aporee_21164_24588  [street]
+- Pushkar camel fair (aporee_61725_71012), rickshaw horn, Puducherry (aporee_62101_71475), station, Puducherry (aporee_60208_69152), lychee seller, Delhi (aporee_56000_64025), temple Sri Varadaraja Perumal, Puducherry (aporee_60132_69066), all by Jean-Francois Cavro  [market, beep, train, hawker, bell]
+- Horn of a tuk-tuk, New Delhi, by Piotrek Zyla (aporee_51430_58685)  [hornAuto]
+- Sand storm at Cafe Tissardmine, Morocco, by andrea (aporee_44293_50371)  [desert]
+  (all of these: archive.org/details/<name>, Radio Aporee maps)
+- Moped driving by, by stephan, commons.wikimedia.org/wiki/File:Moped_driving_by.ogg  [scoo1]
+- USC Cinema / Sunset Editorial sound library, CC0, archive.org/details/ GOLD_TAPE_13_13.1_Cars, GOLD_TAPE_14_Trucks, GOLD_TAPE_41_Motorcycles, GOLD_TAPE_12_Animals, SSE_Library_VEHICLES, SSE_Library_ANIMALS, SSE_Library_WIND, SSE_Library_FOOTSTEPS
+  [dies0-2, petr1, petr2, v8_0, v8_2, old0, old1, bike0, bike1, scoo0, skid, skid2, sand, crash, bump, rush, step, step2, cow, cow2, camel3, goat, goat2, goat3, cat2]
+- The Designer's Choice collection by Nicholas A. Judy, CC0, archive.org/details/ Designers-Choice-Collection-Vehicles, Designers-Choice-Collection-Animals  [petr0, road, hornCar, dog2, cat]
+
+Map data: (c) OpenStreetMap contributors (ODbL), Overture Maps, Google Open Buildings.
+3D library: Three.js (MIT licence).
+
+PEOPLE (life/man1..man5, woman1..woman4, child1)
+Bodies, faces, textures and motion clips: "Microsoft Rocketbox Avatar Library", Copyright (c) 2020 Microsoft, MIT licence.
+Source: https://github.com/microsoft/Microsoft-Rocketbox
+Changed for this game: simplified, baked to frames, recoloured (skin, clothes), moustaches, heads exchanged between bodies.
+  man1 Business_Male_06 | man2 Male_Adult_15 body + Medical_Male_01 head | man3 Male_Adult_15 body + Business_Male_04 head
+  man4 Male_Adult_14 | man5 Male_Adult_15 | woman1 Medical_Female_01 | woman2, woman4 Female_Adult_06 | woman3 Female_Adult_03 | child1 Male_Child_02
+  clips: m_walk_neutral_01/02, m_walk_slow_01, m_walk_stroll_01, f_walk_neutral_01/02, f_walk_slow_01, f_walk_stroll_01,
+         m/f_idle_neutral_03, m/f_gestic_talk_neutral_01
+Turban, sari, ghagra skirt and dupatta (shapes and patterns): made by script for this game.
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Licence text for the Microsoft Rocketbox Avatar Library (MIT License)
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
