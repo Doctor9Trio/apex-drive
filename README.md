@@ -8,7 +8,7 @@ In the game's own menu it is called *Drive India*.
 
 ## Play
 
-1. Download **`apex-drive-1.0.0.zip`** from [Releases](https://github.com/Doctor9Trio/apex-drive/releases), or press **Code**, then **Download ZIP**.
+1. Open the [latest release](https://github.com/Doctor9Trio/apex-drive/releases/latest) and download **Source code (zip)** at the bottom, or press **Code**, then **Download ZIP** on this page.
 2. Unzip it.
 3. Double-click **`index.html`** and press **Drive**.
 
