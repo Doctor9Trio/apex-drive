@@ -6,6 +6,8 @@
 - It no longer waits for somebody who only stands beside the car, and it gives up only after 40 seconds without getting on
 - Oncoming vehicles nose to nose with the autopilot back off sooner, and vehicles no longer wait for each other in a circle
 - The route finder knows how tall the vehicle is: lorries are no longer sent under bridges that are too low for them
+- People and animals keep to the side of the street. They no longer walk on the other carriageway, on narrow strips between two carriageways or in the middle of junctions, and whoever goes along with somebody walks on the side away from the traffic. They still cross now and then, wait for a gap first and walk a little faster
+- Nobody jumps aside any more when the car creeps up to them: they step aside at a walk. People further away no longer hop up and down on uneven ground
 - In reverse, vehicles push harder when the ground is soft, so a loaded lorry gets out of the sand
 
 ## 1.0.2 (31 December 2026)

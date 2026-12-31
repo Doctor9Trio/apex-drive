@@ -80,7 +80,7 @@ All of this is in `index.html`, in the last `<script>`:
 
 | File | Global | What it does |
 |---|---|---|
-| `life.js` | `Life` | people, animals and traffic: appear, walk, drive, queue, give way |
+| `life.js` | `Life` | people, animals and traffic: appear, walk, drive, queue, give way. `beside()` finds the place to walk beside a street, `squeeze()` the one in a narrow lane between walls, and `e.over` marks somebody who crosses |
 | `animals.js` | `Fauna` | how animals behave |
 | `temper.js` | `Temper` | who hears the horn, and who gets angry |
 
