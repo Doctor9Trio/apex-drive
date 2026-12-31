@@ -370,7 +370,7 @@
       const turning = inp.steerAngle !== undefined || Math.abs(inp.steer || 0) > 0.1 || this.slide, hand = !!inp.hand && (turning || Math.abs(this.u) < 1);
       let brake = clamp(Math.max(inp.brake || 0, inp.hand && !turning ? 1 : 0), 0, 1);
       let throttle = 0;
-      this.rev = false;
+      this.rev = false; this.heave = wantRev && !wantThr && Math.abs(this.u) < 0.6 ? Math.min(0.5, (this.heave || 0) + dt * 0.4) : Math.max(0, (this.heave || 0) - dt); // backing out of soft ground: more and more until it rolls
 
       // Whoever brakes to a stop with the reverse key does not roll straight back into the one behind: it takes another press.
       if (!wantRev) this.backAsked = false; this.still = Math.abs(this.u) < 0.3 ? this.still + dt : 0;
@@ -381,7 +381,7 @@
             brake = Math.max(brake, 0.85);
           } else {
             if (this.gear !== -1) { this.gear = -1; this.shiftT = 0.08; }
-            throttle = 0.5 * clamp(((HALF > .45 ? 11 : 1.6) - Math.abs(this.u)) / 2, 0, 1); // up to about 38 km/h; a motorbike is only pushed back
+            throttle = (0.5 + this.heave) * clamp(((HALF > .45 ? 11 : 1.6) - Math.abs(this.u)) / 2, 0, 1); // up to about 38 km/h; a motorbike is only pushed back
             brake = 0;
             this.rev = true;
           }
@@ -684,17 +684,68 @@
   }
 
   const LOOK = [2, 0.4]; // how far ahead the autopilot aims: metres, and metres for each m/s. Longer cuts tight corners.
+  const SIDES = [0, -0.5, 0.5, -1, 1, -1.5, 1.5, -2, 2, -2.6, 2.6, -3.3, 3.3]; // metres beside the line that the autopilot tries to get past somebody; left first
   class Pilot { // follows a line of points smoothly within tire grip limits
     constructor(car, line) {
       this.car = car; this.line = line; this.i = 0; this.done = false; this.tries = 0; this.from = 0;
+      this.side = 0; this.block = 0; this.think = 0; this.backs = 0; this.push = 0; this.road = null; this.wall = 1e9; this.crowd = false; // getting past whoever stands in the way
+      this.bad = []; this.best = 0; this.lost = this.stay = 0; // sides that led to a wall; how far it has come; seconds it has stood, and seconds it has come no further
       let b = 1e9;
       line.forEach((p, i) => {
         const d = Math.hypot(p.x - car.x, p.z - car.z) + Math.abs(p.y - car.y) * 2;
         if (d < b) { b = d; this.i = i; }
       });
     }
+    // The way the car will really take, steered in thought as control() does it: a list of [x, z, heading, metres from here]. side: metres beside the line.
+    ahead(side, far) {
+      const t = this.car, P = this.line, out = [], look = LOOK[0] + Math.abs(t.u) * LOOK[1]; let x = t.x, z = t.z, a = t.a, i = this.i, s = 0;
+      while (s <= far) {
+        out.push([x, z, a, s]); const D = p => Math.hypot(p.x - x, p.z - z), h = s < 12 ? 0.7 : 1.5;
+        while (i < P.length - 2 && D(P[i + 1]) <= D(P[i])) i++; if (i >= P.length - 2) break;
+        let k = i; while (k < P.length - 1 && D(P[k]) < look) k++;
+        const [px, pz] = this.beside(k, side), e = Math.atan2(pz - z, px - x) - a, tn = Math.tan(clamp(Math.atan(2 * L * Math.sin(e) / Math.max(3, Math.hypot(px - x, pz - z))), -0.55, 0.55)), b = Math.atan(LR / L * tn);
+        x += Math.cos(a + b) * h; z += Math.sin(a + b) * h; a += h * tn / L * Math.cos(b); s += h;
+      }
+      return out;
+    }
+    beside(k, side) { const P = this.line, p = P[k]; if (!side) return [p.x, p.z]; const q = P[Math.max(0, k - 1)], n = P[Math.min(P.length - 1, k + 1)], l = Math.hypot(n.x - q.x, n.z - q.z) || 1; return [p.x - (n.z - q.z) / l * side, p.z + (n.x - q.x) / l * side]; }
+    // How many metres of that way are free before the car would touch something (hl, hw: half its length and width)? 1e9: it is not in the way.
+    // What already stands beside the car counts only if driving on would press harder against it.
+    room(x, z, a, hl, hw, margin = 0.15, road = this.road ||= this.ahead(this.side, 14 + Math.abs(this.car.u) * 2.2)) {
+      const [f, b, w] = BOX, HL = (f + b) / 2, off = (f - b) / 2, C = Math.cos(a), S = Math.sin(a), reach = HL + w + hl + hw + margin; let first = 0; const near = this.lost > 8 ? 0.2 : 0.06; if (this.lost > 8) margin = 0; // after a long wait it squeezes past what stands close beside it
+      for (let n = 0; n < road.length; n++) {
+        const q = road[n], c = Math.cos(q[2]), s = Math.sin(q[2]), X = x - q[0] - c * off, Z = z - q[1] - s * off; if (X * X + Z * Z > reach * reach) continue;
+        const k = Math.abs(c * C + s * S), m = Math.abs(c * S - s * C);
+        const deep = margin + Math.min(HL + hl * k + hw * m - Math.abs(X * c + Z * s), w + hl * m + hw * k - Math.abs(-X * s + Z * c), hl + HL * k + w * m - Math.abs(X * C + Z * S), hw + HL * m + w * k - Math.abs(-X * S + Z * C));
+        if (deep > 0 && !n) first = deep + near; else if (deep > first) return Math.max(0, q[3] - 0.7);
+      }
+      return 1e9;
+    }
+    // The same for walls, posts and the edge of the street
+    walls(road) {
+      const W = this.car.world; let y = this.car.y;
+      for (const [x, z, a, s] of road) {
+        if (!s) continue; const c = Math.cos(a), n = Math.sin(a);
+        if (W.ground) { const g = W.ground(x, z, y + 1).y; if (Math.abs(g - y) > 0.5) return s; y = g; }
+        if (W.edge && W.edge(x, z) > 0.8) return s;
+        for (const [f, w, R] of PROBES) { const px = x + c * f - n * w, pz = z + n * f + c * w; for (const q of W.solidsAt(px, pz) || NONE) { if (y > q.y1 || y + HIGH < q.y0) continue; const dx = q.bx - q.ax, dz = q.bz - q.az, k = clamp(((px - q.ax) * dx + (pz - q.az) * dz) / (dx * dx + dz * dz || 1), 0, 1); if (Math.hypot(px - q.ax - dx * k, pz - q.az - dz * k) < R + (s < 1.5 ? 0.03 : 0.15)) return s; } }
+      }
+      return 1e9;
+    }
+    // Which way past whoever stands in front? Gives the free metres of the best one and remembers it in side.
+    choose() {
+      const M = this.car.world.moving || []; let best = -1, side = 0, free = 0, here = 0;
+      for (const o of SIDES) {
+        const road = this.ahead(o, 13); let r = Math.min(13, o || this.offset > 0.4 ? this.walls(road) : 13); // the line itself is known to be free of walls
+        for (const m of M) if (r > 0 && m.kind !== "cone" && Math.abs(m.y - this.car.y) < 3) r = Math.min(r, this.room(m.x, m.z, m.a, m.r || m.L, m.r || m.w, 0.12, road));
+        if (o === this.side) here = r; const v = r - Math.abs(o) * (o > 0 ? 1.1 : 0.8) - Math.abs(o - this.side) * 0.6 - (this.bad.includes(o) ? 6 : 0); /* rather to the left, and not again where a wall was */ if (v > best) { best = v; side = o; free = r; }
+      }
+      if (free > 5 || free > here + 1.5) { this.side = side; this.road = null; } // also when no way is free but this one ends sooner
+      this.wall = this.backs < 3 && (this.side || this.offset > 0.4) ? /* after three times it feels its way along */ this.walls(this.ahead(this.side, 13)) : 1e9; return free;
+    }
+    get stuck() { return this.lost > 40 || this.stay > 150; } // red lights not counted
     control(dt = 1 / 60) {
-      const t = this.car, P = this.line, D = p => Math.hypot(p.x - t.x, p.z - t.z);
+      this.road = null; const t = this.car, P = this.line, D = p => Math.hypot(p.x - t.x, p.z - t.z);
       while (this.i < P.length - 2 && D(P[this.i + 1]) <= D(P[this.i])) this.i++;
       this.done = this.i >= P.length - 8;
       const a0 = P[this.i], a1 = P[Math.min(P.length - 1, this.i + 1)];
@@ -704,32 +755,42 @@
       const close = this.tries % 2 === 0 && this.tries > 0, look = (LOOK[0] + Math.abs(t.u) * LOOK[1]) * (close ? 0.5 : 1);
       let k = this.i;
       while (k < P.length - 1 && D(P[k]) < look) k++;
-      const ang = wrap(Math.atan2(P[k].z - t.z, P[k].x - t.x) - t.a);
+      const [aimX, aimZ] = this.beside(k, this.side), aim = Math.hypot(aimX - t.x, aimZ - t.z), ang = wrap(Math.atan2(aimZ - t.z, aimX - t.x) - t.a);
       let want = 99, far = 0;
       for (let j = this.i; j < P.length - 1 && far < 130; j++) {
         want = Math.min(want, Math.sqrt(Math.max(P[j].v, 1.5) ** 2 + 2 * 2.2 * far)); // never slower than a walk, or a light vehicle stops in the sand
         far += Math.hypot(P[j + 1].x - P[j].x, P[j + 1].z - P[j].z);
       }
-      want = Math.min(want, Math.sqrt(2 * 2.2 * Math.max(0, (P.length - 6 - this.i) * 2)), Math.sqrt(2 * 2.6 * Math.max(0, (t.world.gap ?? 1e9) - 2.2))); // and stop behind whoever is in the way
+      want = Math.min(want, Math.sqrt(2 * 2.2 * Math.max(0, (P.length - 6 - this.i) * 2)), Math.sqrt(2 * 2.6 * Math.max(0, (t.world.gap ?? 1e9) - (this.lost > 20 ? 0.2 : this.lost > 8 ? 0.7 : 2.2) /* closer after a long wait; 0.9 m are always left */)), Math.sqrt(2 * 2.6 * Math.max(0, this.wall - 1))); // and stop behind whoever is in the way
       const S = t.world.signals, slow = t.world.slowFor; if (slow) want = Math.min(want, slow(t.x, t.z, t.a, t.u, 5.2)); // over speed breakers at 19 km/h
       this.waits = false; if (S && S.facing) { const A = S.facing(t.x + Math.cos(t.a) * BOX[0], t.z + Math.sin(t.a) * BOX[0], t.a, t.y, 60), room = S.gap - 0.6; if (A) { const l = S.light(A); if (l !== "green" && room > (Math.abs(t.u) < 1.5 ? -3 : -1.5) /* who stands a little over the line still waits */ && !(l === "amber" && room < t.u * t.u / 6)) { want = Math.min(want, Math.sqrt(4.4 * Math.max(0, room))); this.waits = room < 40; } } }
+      // Somebody stands in the way and does not go on, and it is no queue at a red light: go round, or back up a little to make room for that.
+      const who = (t.world.gap ?? 1e9) < 9 && t.world.ahead; if (this.i > this.best + 2) { this.best = this.i; this.lost = this.stay = 0; this.backs = 0; if (this.bad.length) this.bad = []; } else if (!this.waits && !(who && who.queue)) { this.stay += dt; this.lost = t.u > 0.8 ? Math.max(0, this.lost - dt * 2) : this.lost + dt; }
+      this.backs = Math.max(0, this.backs - dt * 0.07); if (this.side) want = Math.min(want, this.backs > 3 ? 1.5 : 3.5); this.wall -= Math.max(0, t.u) * dt; this.block = (who && !who.queue && who.v < 1 && Math.abs(t.u) < 4 || this.wall < 2.5) && !this.waits ? this.block + dt : Math.max(0, this.block - dt * (Math.abs(t.u) > 0.5 ? 0.5 : 0.1));
+      this.crowd = this.block > (this.crowd ? 1 : 3.5); if (this.crowd && t.world.folk < 4) want = Math.min(want, 1.3); // people around the car: on at a walk, and they step aside
+      if ((this.think -= dt) < 0 && !(this.back > 0) && (this.block > 0.8 || this.side || this.wall < 1e8)) {
+        this.think = 0.3; const free = this.choose();
+        if (free <= 5 && this.block > 3 && Math.abs(t.u) < 0.35 && this.backs < 4 && Math.min(t.world.gap ?? 1e9, this.wall) < 4) { this.backs++; if (this.wall < 4 && this.side) { this.bad.push(this.side); this.side = 0; this.road = null; } this.block = 1; this.back = 1.6 + this.backs * 0.4; this.straight = true; }
+      }
       // Pressed against something: back up a little with the wheels turned the other way, then try again.
       if (this.back > 0) {
-        this.back -= dt; const c = Math.cos(t.a), s = Math.sin(t.a); for (let n = 0; n < 12 && this.i > 0 && D(P[this.i - 1]) < D(P[this.i]); n++) this.i--; // it stands farther back now: aim from there, not across the corner
+        this.back -= dt * clamp(Math.abs(t.u), 0.4, 1); /* a loaded lorry takes longer over the same distance */ const c = Math.cos(t.a), s = Math.sin(t.a); for (let n = 0; n < 12 && this.i > 0 && D(P[this.i - 1]) < D(P[this.i]); n++) this.i--; // it stands farther back now: aim from there, not across the corner
         if ((t.world.moving || []).some(m => { const X = m.x - t.x, Z = m.z - t.z, F = X * c + Z * s; return F < 0 && F > -LR - 3 && Math.abs(-X * s + Z * c) < 1.2 && Math.abs(m.y - t.y) < 3; })) this.back = 0;
-        return { throttle: 0, brake: 0, reverse: t.u > -1.8, steerAngle: close ? 0 : clamp(-ang * 1.5, -0.5, 0.5) };
+        if (this.straight && (!((t.world.gap ?? 1e9) < 7 || this.wall < 4) || this.walls([[t.x - c * 0.8, t.z - s * 0.8, t.a, 1]]) < 9)) this.back = 0; // the way is free again, or a wall behind
+        if (!(this.back > 0)) { this.think = 0; this.held = 0; }
+        return { throttle: 0, brake: 0, reverse: t.u > -1.8, steerAngle: close || this.straight ? 0 : clamp(-ang * 1.5, -0.5, 0.5) };
       }
       this.held = !this.done && want > 1 && !this.waits && Math.abs(t.u) < 0.35 ? (this.held || 0) + dt : 0;
-      if (this.held > 1.8) { this.held = 0; this.tries++; this.from = this.i; this.back = 2.2 + Math.min(this.tries - 1, 3) * 0.8; } // the same move again would end the same way: every second time straight back, then close along the line
-      const e = want - t.u;
+      if (this.held > 1.8) { this.held = 0; this.tries++; this.from = this.i; this.back = 2.2 + Math.min(this.tries - 1, 3) * 0.8; this.straight = false; } // the same move again would end the same way: every second time straight back, then close along the line
+      const e = want - t.u; this.push = e > 0.8 && t.u < 1.2 && want > 1 ? Math.min(1, this.push + dt * 0.5) : Math.max(0, this.push - dt); // more and more until it rolls: a loaded lorry in the sand
       return {
-        throttle: this.done ? 0 : clamp(e * 0.2 + (e > 0 ? this.held * 0.5 : 0), 0, this.held ? 1 : 0.6), // more and more while it does not move: a loaded lorry in the sand
+        throttle: this.done ? 0 : clamp(e * 0.2 + (e > 0 ? this.push : 0), 0, this.push ? 1 : 0.6),
         brake: this.done ? 1 : Math.max(e < -0.3 ? clamp(-e * 0.3, 0, 1) : 0, want < 0.3 && Math.abs(t.u) < 1.5 ? 0.35 : 0), // and stand still, not creep
-        steerAngle: Math.atan(2 * L * Math.sin(ang) / Math.max(close ? 1.5 : 3, D(P[k])))
+        steerAngle: Math.atan(2 * L * Math.sin(ang) / Math.max(close ? 1.5 : 3, aim))
       };
     }
   }
 
-  const api = { Car, Pilot, setSpec, MASS, SCRAPE, momentum, get mass() { return M; }, get box() { return BOX; }, get body() { return { LF, LR, PROBES, LOOK }; } }; setSpec();
+  const api = { Car, Pilot, setSpec, MASS, SCRAPE, momentum, get mass() { return M; }, get box() { return BOX; }, get body() { return { LF, LR, PROBES, LOOK, HIGH }; } }; setSpec();
   if (typeof module !== "undefined") module.exports = api; else root.CarSim = api;
 })(typeof window !== "undefined" ? window : globalThis);

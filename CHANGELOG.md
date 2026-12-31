@@ -1,5 +1,13 @@
 # Changelog
 
+## Not yet released
+
+- The autopilot gets through dense traffic. It goes round whoever stands in the way, backs up a little if there is no room for that, and lets people step aside at a walk. In tests on the same random trips in both cities, mostly in the densest traffic, it gave up 2 times in 291 km; version 1.0.2 gave up 103 times in 314 km
+- It no longer waits for somebody who only stands beside the car, and it gives up only after 40 seconds without getting on
+- Oncoming vehicles nose to nose with the autopilot back off sooner, and vehicles no longer wait for each other in a circle
+- The route finder knows how tall the vehicle is: lorries are no longer sent under bridges that are too low for them
+- In reverse, vehicles push harder when the ground is soft, so a loaded lorry gets out of the sand
+
 ## 1.0.2 (31 December 2026)
 
 - The Pune map starts in about half the time and uses less than half the memory of 1.0.1 (measured on one computer: 14 s instead of 30 s, 2.1 GB instead of 5.8 GB): far pictures are painted only when needed, equal vehicles share one shape, and shapes leave the page's memory once the graphics card has them. The map itself is the same

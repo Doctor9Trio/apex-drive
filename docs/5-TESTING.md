@@ -6,7 +6,7 @@ The checks run in Node.js, without a browser and without installing anything.
 node tests/run-all.js
 ```
 
-This runs all 48 checks at the same time and takes about one and a half minutes on a fast computer. At the end it says how many passed and shows the output of those that failed.
+This runs all 49 checks at the same time and takes about one and a half minutes on a fast computer. At the end it says how many passed and shows the output of those that failed.
 
 | Shorter | What it runs |
 |---|---|
@@ -20,6 +20,7 @@ This runs all 48 checks at the same time and takes about one and a half minutes 
 | `check-chakan.js` | Pune: land below the road, height under bridges, and long autopilot drives in every lane |
 | `check-bikaner.js` | Bikaner: every ready-made route, grip, edges and flyovers |
 | `check-nav.js` | the route finder with random starts and goals, then drives some of the routes |
+| `check-autopilot.js` | whether the autopilot gets past somebody who stands beside or in front of the car, with a hatchback and a lorry |
 | `check-cars.js` | one vehicle driving a long route |
 | `check-rules.js` | fines, fuel, damage, money |
 | `check-squares.js` | the loading and removing of map squares: nothing missing near the car, nothing kept far behind |

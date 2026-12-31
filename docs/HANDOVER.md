@@ -56,7 +56,7 @@ Say this openly when you show the game:
 
 - It needs the internet for Three.js. To be free of that, put the library into the project as a script that also works by double-click.
 - On an Intel UHD 770 the frame rate is limited by drawing pixels. The smoother edges on Low cost about 2 ms a frame.
-- The autopilot can still get stuck now and then: in tests after the last repair, 191 of 192 jobs in empty streets arrived, and with traffic 17 of 18 lorry jobs in Bikaner. In dense traffic it may stop and say it is stuck: press R, then T.
+- The autopilot can still get stuck, but rarely: 2 times in 291 km of random trips, mostly in the densest traffic (103 times in 314 km before the last repair). It then stops and says so: press R, then T. Tight corners between walls are the hardest for the lorry, and it sometimes scrapes along one.
 - Finding a way can stop the picture for a moment: usually under 0.1 s, at worst nearly 1 s, on Bikaner.
 - Traffic is still thin in places: in simulated drives there were on average about 3 vehicles within 45 m in Pune and 2 in Bikaner.
 - Several source files are written very densely, and the main program sits inside `index.html`. That is on purpose for opening by double-click, but it makes reading harder.

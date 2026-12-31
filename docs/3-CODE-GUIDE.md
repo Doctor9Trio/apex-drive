@@ -39,7 +39,7 @@ All of this is in `index.html`, in the last `<script>`:
 |---|---|---|
 | `world.js` | `World` | builds the Pune world: roads, land, barriers, collisions, routes. Also the clock and the neighbour grid used by both maps |
 | `junctions.js` | `Junctions` | joins roads without steps; traffic signals |
-| `car.js` | `CarSim` | car physics, weights and knocks, and the autopilot (`Pilot`) |
+| `car.js` | `CarSim` | car physics, weights and knocks, and the autopilot (`Pilot`). `Pilot.room()` says how far the car can go on its real way before it touches somebody, `walls()` the same for walls, and `choose()` picks the side to pass on. `life.js` uses `room()` for the free distance `W.gap` and tells in `W.ahead` who stands there and in `W.folk` how near people on foot are |
 | `nav.js` | `Nav` | finds the quickest legal way and the turns; the street field for traffic |
 
 ### `src/maps/`: what is particular to each map
