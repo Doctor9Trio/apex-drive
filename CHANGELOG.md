@@ -2,6 +2,10 @@
 
 ## Not yet released
 
+- Vehicles no longer bump, sink or pop as they come closer. Their wheels rest on the road at every distance (before, more than half of the far ones in Pune hung or sank by over 5 cm, some by half a metre), a finer shape dissolves in dot by dot instead of jumping in, and vehicles keep to their own street's height beside bridges and underpasses
+- The plain, box-shaped vehicles are gone from the traffic and from the parking places: mini truck, tempo, tanker, minibus and two buses. Detailed coaches, lorries, vans and cars take their place. Your own goods truck stays
+- Much smoother: far streets, houses and trees are drawn in far fewer pieces, things that stand still are no longer calculated again for each picture, and the processor no longer waits for the graphics card. With the limit of the screen taken off, at High in 1920x1080, a strong graphics card (RTX 4000 Ada) went from 80-103 pictures a second to 140-188
+- When the graphics card cannot keep up, the game now draws the world a little smaller and enlarges and sharpens it, instead of getting slow; panels and text stay sharp. The aim is the rate of your screen, up to 90 pictures a second. On a built-in Intel chip (UHD 770) High went from about 30 to about 60 on the Pune highway, with a softer picture
 - The autopilot gets through dense traffic. It goes round whoever stands in the way, backs up a little if there is no room for that, and lets people step aside at a walk. In tests on the same random trips in both cities, mostly in the densest traffic, it gave up 2 times in 291 km; version 1.0.2 gave up 103 times in 314 km
 - It no longer waits for somebody who only stands beside the car, and it gives up only after 40 seconds without getting on
 - Oncoming vehicles nose to nose with the autopilot back off sooner, and vehicles no longer wait for each other in a circle

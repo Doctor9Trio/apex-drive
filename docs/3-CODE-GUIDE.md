@@ -29,7 +29,14 @@ All of this is in `index.html`, in the last `<script>`:
 3. `gfx.draw()`: draws the picture with all effects
 4. the display and the small map, a few times a second
 
-`pace()` watches the frame time and lowers or raises the resolution to keep driving smooth.
+`pace()` keeps driving smooth. It aims at the rate of the screen, at most 90 pictures a second, and goes by the time the graphics card itself needs (`gfx.stat.gpu`; where the browser does not tell it, by trying). `STEPS` in `index.html` lists what it changes: the share of the screen's size the world is drawn at (`scale` in `graphics.js`, which enlarges and sharpens it) and the edge smoothing.
+
+What keeps a picture cheap, and is easily lost again:
+
+- Nothing in the scene works out its place by itself (`matrixAutoUpdate` is off). After moving something, call `updateMatrix()`, or give it a parent that does.
+- Lists of places that change in each picture go through `Gfx.ring()`: three buffers in turn. Without it, an Intel chip waits up to 10 ms a picture.
+- Layers: 0 everything, 1 only the driver's view, 2 only shadows, 3 only reflections, 4 the driver's view and the water but not the car's paint.
+- To measure, take the limit of the screen off (`--disable-gpu-vsync --disable-frame-rate-limit`) and also try the weak chip (`--force_low_power_gpu`).
 
 ## File by file
 
@@ -73,14 +80,13 @@ All of this is in `index.html`, in the last `<script>`:
 | `garage.js` | `Garage` | the list of vehicles with their figures, loading, paint, rims, and the garage hall |
 | `carmodel.js`, `truckmodel.js` | `buildCar`, `buildTruck` | the hatchback and the lorry, shaped in code |
 | `car-lite.js`, `bike-lite.js` | `liteCar` | light models for traffic, parked cars and parked bikes |
-| `heavy.js` | `heavyCar` | tempos, lorries, tankers and buses, shaped in code |
 | `real.js` | `realCar`, `realPaint` | traffic, parked vehicles and the policeman from downloaded models (`assets/life/traffic.js`), with rolling and steering wheels |
 
 ### `src/life/`
 
 | File | Global | What it does |
 |---|---|---|
-| `life.js` | `Life` | people, animals and traffic: appear, walk, drive, queue, give way. `beside()` finds the place to walk beside a street, `squeeze()` the one in a narrow lane between walls, and `e.over` marks somebody who crosses |
+| `life.js` | `Life` | people, animals and traffic: appear, walk, drive, queue, give way. `stand()` puts a vehicle's wheels on the road, `veiled()` dissolves one detail level into the next. `beside()` finds the place to walk beside a street, `squeeze()` the one in a narrow lane between walls, and `e.over` marks somebody who crosses |
 | `animals.js` | `Fauna` | how animals behave |
 | `temper.js` | `Temper` | who hears the horn, and who gets angry |
 

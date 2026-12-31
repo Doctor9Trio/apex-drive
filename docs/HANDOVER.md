@@ -45,7 +45,7 @@ A complete, playable driving game with two maps and 13 vehicles. It has no serve
 Say this openly when you show the game:
 
 - **Thar:** the body is a Jeep Wrangler. **Bullet:** a repainted 1970 Yamaha. No good free models were found.
-- The hatchback, the player's lorry, the small tempos, the tankers, some buses and the cones are shaped in code.
+- The hatchback, the player's lorry and the cones are shaped in code.
 - Bikaner's ordinary houses and Lalgarh Palace were made without photos. Junction signals in Bikaner, breakers, potholes and Pune's repair shops are placed by rule, not from data.
 - Pune's direction boards are added; the adverts on hoardings are made up.
 - Angry shouts are words on the screen with market sound, not recorded voices.

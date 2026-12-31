@@ -12,7 +12,7 @@ const LIST = {
   rig: [PACK, ["AI_WahendraBlazeX40", "AI_ContainerTrailer"], "+z", 0, 6500, 1700, 300, /^Container/],
   swift: [PACK, ["Swift"], "+z", 3.84, 9e9, 900, 170, /Ai_CARS/], nano: [PACK, ["Nano"], "+z", 3.1, 9e9, 900, 170, /Ai_CARS/], ecosport: [PACK, ["EcoSport"], "+z", 4.0, 9e9, 900, 170, /Ai_CARS/], sx4: [PACK, ["SX4"], "+z", 4.13, 9e9, 900, 170, /Ai_CARS/],
   tractor: [PACK, ["Tractor_1"], "+z", 3.5, 9e9, 750, 170], tuk: [AUTO, null, "-z", 2.65, 5200, 1500, 420],
-  citybus: [BUS, null, "-z", 11.6, 7000, 1800, 420], endeavour: [FORD, null, "-z", 4.9, 7000, 3400, 1800, /primary/], eeco: [EECO, null, "-x", 3.66, 7000, 3000, 1700, /White_Body/], police: [COP, null, "+z", -1.76, 6500, 1800, 420] };
+  endeavour: [FORD, null, "-z", 4.9, 7000, 3400, 1800, /primary/], eeco: [EECO, null, "-x", 3.66, 7000, 3000, 1700, /White_Body/], police: [COP, null, "+z", -1.76, 6500, 1800, 420] };
 const files = {}; const get = async f => files[f] || (files[f] = (await new GLTFLoader().loadAsync("/m/" + encodeURIComponent(f))).scene);
 // ---------- one picture for all: seven squares of 1024, the eighth divided ----------
 const cv = Object.assign(document.createElement("canvas"), { width: 4096, height: 2048 }), g2 = cv.getContext("2d", { willReadFrequently: true }); g2.fillStyle = "#222"; g2.fillRect(0, 0, 4096, 2048);
