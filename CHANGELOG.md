@@ -1,6 +1,6 @@
 # Changelog
 
-## Not yet released
+## 1.0.3 (31 December 2026)
 
 - Vehicles no longer bump, sink or pop as they come closer. Their wheels rest on the road at every distance (before, more than half of the far ones in Pune hung or sank by over 5 cm, some by half a metre), a finer shape dissolves in dot by dot instead of jumping in, and vehicles keep to their own street's height beside bridges and underpasses
 - The plain, box-shaped vehicles are gone from the traffic and from the parking places: mini truck, tempo, tanker, minibus and two buses. Detailed coaches, lorries, vans and cars take their place. Your own goods truck stays
